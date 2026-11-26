@@ -22,8 +22,14 @@
 ideas are shared and contributions are discussed: to join, just contact me ([@Tors3](https://github.com/Tors3) on
 GitHub). Everyone is welcome, as long as discussions stay open and respectful.
 
+**Support Triumviratus ♥** Triumviratus is free and will stay free. Its networks learn on rented GPUs: if the engine
+has given you a good game, you can help it learn the next one. Every contribution counts, even 1 €.
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/triumviratus)
+
 **Downloads of each release**
 
+[![9.0 pre](https://img.shields.io/github/downloads/Tors3/Triumviratus/v9.0-prerelease-20261124/total?label=v9.0%20pre)](https://github.com/Tors3/Triumviratus/releases/tag/v9.0-prerelease-20261124)
 [![8.1](https://img.shields.io/github/downloads/Tors3/Triumviratus/v8.1/total?label=v8.1)](https://github.com/Tors3/Triumviratus/releases/tag/v8.1)
 [![8.0](https://img.shields.io/github/downloads/Tors3/Triumviratus/v8.0/total?label=v8.0)](https://github.com/Tors3/Triumviratus/releases/tag/v8.0)
 [![7.0](https://img.shields.io/github/downloads/Tors3/Triumviratus/v7.0/total?label=v7.0)](https://github.com/Tors3/Triumviratus/releases/tag/v7.0)
@@ -38,11 +44,29 @@ GitHub). Everyone is welcome, as long as discussions stay open and respectful.
 
 <div align="center">
 
-[8.1](#triumviratus-81) · [8.0](#triumviratus-80) · [Rating lists](#rating-lists) · [Download](#download) · [What is new](docs/project/NOVELTIES.md) ·
+[Lex Hortensia](#lex-hortensia-the-network-of-90) · [8.1](#triumviratus-81) · [8.0](#triumviratus-80) · [Rating lists](#rating-lists) · [Download](#download) · [What is new](docs/project/NOVELTIES.md) ·
 [Networks](docs/networks/NETWORKS.md) · [Tests](docs/tests/) · [History](docs/project/HISTORY.md) ·
 [Credits](#credits) · [License](#license)
 
 </div>
+
+---
+
+## Lex Hortensia, the network of 9.0
+
+The next network, **Lex Hortensia** (architecture `TRANN5`), is **trained and published**
+([network file](https://github.com/Tors3/Triumviratus-Networks/releases/tag/lex-hortensia), 24 November 2026). It is the
+default network of the `dev` branch, which will become Triumviratus 9.0. Its design comes from the lessons of
+Consilium Plebis: offline studies of what its experts, PSQT and pawn blocks contribute, judged on game results, and
+speed measurements of the engine. It has **six experts per side with the queen as a boundary**, feature rows of
+exactly 1024 bytes with the PSQT in a 24 KB piece-square table, a pawn-king block active only in the pawn endgames,
+and **32 layer stacks** chosen by piece count and by which side has a queen. The game measurements come with the 9.0
+release.
+
+<p align="center"><img src="docs/networks/next_network_design.svg" alt="Lex Hortensia architecture: six int8 HalfKA experts chosen per side by the opponent's material with the queen as a boundary, two 1024 accumulators without PSQT, a 24 KB piece-square table, a 128-unit pawn-king block active only in pawn endgames, 32 layer stacks chosen by piece count and by which side has a queen" width="100%"></p>
+
+[Design and measurements](docs/networks/NETWORKS.md#the-next-network--future-training-direction-not-in-training-now) ·
+[network file](https://github.com/Tors3/Triumviratus-Networks/releases/tag/lex-hortensia)
 
 ---
 
@@ -70,20 +94,6 @@ layer stack.
 [Architecture and measurements](docs/networks/NETWORKS.md#consilium-plebis--the-network-of-triumviratus-81) ·
 [network file](https://github.com/Tors3/Triumviratus-Networks/releases/tag/consilium-plebis) ·
 [recipe](https://github.com/Tors3/Triumviratus-Networks/tree/main/recipes/07_consilium-plebis).
-
-<details>
-<summary><b>The next network: future training direction (not in training now)</b></summary>
-
-No network is being trained now. This design, **Lex Hortensia** (architecture `TRANN5`), comes from the lessons of Consilium Plebis: offline studies of what its
-experts, PSQT and pawn blocks contribute, judged on game results, and speed measurements of the engine (November
-2026). It has six experts with the queen as a boundary, rows of exactly 1024 bytes with the PSQT in a small table,
-a pawn-king block only in the pawn endgames and 32 layer stacks.
-
-<p align="center"><img src="docs/networks/next_network_design.svg" alt="Design of the next network: six int8 HalfKA experts chosen per side by the opponent's material with the queen as a boundary, two 1024 accumulators without PSQT, a 24 KB piece-square table, a 128-unit pawn-king block active only in pawn endgames, 32 layer stacks chosen by piece count and by which side has a queen" width="100%"></p>
-
-[Details](docs/networks/NETWORKS.md#the-next-network--future-training-direction-not-in-training-now)
-
-</details>
 
 ---
 
@@ -135,34 +145,35 @@ after it.
 
 ## Rating lists
 
-On **CCRL 40/15** Triumviratus 8.0 shares **first place** on 4 CPUs with Stockfish 19 (both 3650) in the list of
-7 November 2026, and is **first** among the single-CPU engines (3635 ± 16; Stockfish 19, 1 CPU: 3629). On **CCRL
-Blitz** Triumviratus 8.0 on one CPU (3784 ± 13) is **second** in the main table, behind Stockfish 19 on 8 CPUs
-(3803); among the single-CPU versions it is behind Stockfish 19 on one CPU (3792 ± 11). On **CCRL 40/2 FRC**
-(Chess960) it is **second** (4104 ± 10), behind Stockfish 19 (4115).
+On **CCRL Blitz** (list of 14 November 2026) the new **Triumviratus 8.1** on one CPU enters at **second place** in
+the main table (3796 ± 18, 800 games), behind Stockfish 19 on 8 CPUs (3803), and is **first** among the single-CPU
+engines, ahead of Stockfish 19 on one CPU (3791 ± 10). On **CCRL 40/15** (list of 13 November 2026) Triumviratus 8.0
+on 4 CPUs is **second** (3647 ± 17), 3 points behind Stockfish 19 on 4 CPUs (3650), and Triumviratus 8.0 is **first**
+among the single-CPU engines (3634 ± 15; Stockfish 19 on one CPU: 3629 ± 11). On **CCRL 40/2 FRC** (Chess960)
+Triumviratus 8.0 is **second** (4104 ± 10), behind Stockfish 19 (4115).
 
-**CCRL 40/15** (40 moves in 15 minutes, with increment), list of 2026-11-07
+**CCRL Blitz** (2 min + 1 s), list of 2026-11-14
 
 | version | rating | rank | games |
 |---|---:|---:|---:|
-| **Triumviratus 8.0** (4 CPU) | **3650** ± 19 | **1–2** | 499 |
-| **Triumviratus 8.0** (1 CPU) | **3635** ± 16 | **1** (single-CPU) | 700 |
+| **Triumviratus 8.1** (1 CPU) | **3796** ± 18 | **2**; **1** (single-CPU) | 800 |
+| Triumviratus 8.0 (1 CPU) | 3784 ± 13 | | 1,682 |
+| Triumviratus 7.0 (8 CPU) | 3779 ± 20 | | 1,106 |
+| Triumviratus 7.0 (1 CPU) | 3755 ± 12 | | 2,015 |
+| Triumviratus 6.0 (1 CPU) | 3743 ± 12 | | 2,056 |
+| Triumviratus 4.2 (1 CPU) | 3666 ± 13 | | 1,518 |
+
+**CCRL 40/15** (40 moves in 15 minutes, with increment), list of 2026-11-13
+
+| version | rating | rank | games |
+|---|---:|---:|---:|
+| **Triumviratus 8.0** (4 CPU) | **3647** ± 17 | **2** | 662 |
+| **Triumviratus 8.0** (1 CPU) | **3634** ± 15 | **1** (single-CPU) | 860 |
 | Triumviratus 6.0 (4 CPU) | 3632 ± 16 | | 718 |
-| Triumviratus 7.0 (4 CPU) | 3632 ± 53 | | 59 |
 | Triumviratus 7.0 (1 CPU) | 3607 ± 13 | | 1,166 |
 | Triumviratus 5.0 (4 CPU) | 3606 ± 15 | | 924 |
 | Triumviratus 6.0 (1 CPU) | 3606 ± 13 | | 1,018 |
 | Triumviratus 5.0 (1 CPU) | 3572 ± 16 | | 717 |
-
-**CCRL Blitz** (2 min + 1 s), list of 2026-11-07
-
-| version | rating | rank | games |
-|---|---:|---:|---:|
-| **Triumviratus 8.0** (1 CPU) | **3784** ± 13 | **2** | 1,582 |
-| Triumviratus 7.0 (8 CPU) | 3780 ± 20 | | 1,106 |
-| Triumviratus 7.0 (1 CPU) | 3755 ± 12 | | 2,015 |
-| Triumviratus 6.0 (1 CPU) | 3743 ± 12 | | 2,056 |
-| Triumviratus 4.2 (1 CPU) | 3666 ± 13 | | 1,518 |
 
 **CCRL 40/2 FRC** (Chess960, 40 moves in 2 minutes), list of 2026-11-01
 
@@ -218,8 +229,8 @@ It installs git if it is missing, checks Visual Studio 2022 with its clang compo
 downloads [`build/setup_toolchain.ps1`](build/setup_toolchain.ps1) and says how to run it), downloads the source and
 the network (checked by SHA-256 and MD5), and builds with PGO every variant your CPU can run, each one verified by
 `bench`. The executables are in `%USERPROFILE%\Triumviratus_release\variants\`, and a zip of the same folder is left on
-the Desktop. `-Variants` with one or more names builds only those, and `-Ref <tag or commit>` builds another version.
-The seven variants:
+the Desktop. `-Variants` with one or more names builds only those, and `-Ref <branch, tag or commit>` builds another
+version: `-Ref dev` builds the 9.0 development engine with Lex Hortensia. The seven variants:
 
 - `sse41`: x86-64 CPUs without AVX2;
 - `avx2-nopext`: AVX2 where PEXT is slow (AMD Zen 1 and Zen 2);
@@ -233,8 +244,9 @@ The seven variants:
 (checked by SHA-256 and MD5), checks the compiler and builds with PGO. Each variant's profile is recorded on a CPU
 that runs it: every machine builds and verifies the variants its CPU runs, then one machine joins the profiles into the
 universal executable, which the others verify by bench (instructions at the top of the script; from 8.1 on).
-`source/universal/build_universal.ps1` builds everything on one machine in one go. On `main`, `make -C source`
-builds the current development engine with Consilium Plebis. macOS and Linux builds come from the GitHub Actions
+`source/universal/build_universal.ps1` builds everything on one machine in one go. `make -C source` builds the engine
+of the branch with its network (Consilium Plebis on `main`, Lex Hortensia on `dev`), embedded when
+the `.nnue` file is in `source/`, otherwise read from beside the binary. macOS and Linux builds come from the GitHub Actions
 workflows [`macos.yml`](.github/workflows/macos.yml) and [`linux.yml`](.github/workflows/linux.yml).
 
 **Large pages (recommended).** The 8.1 network is large: about 250 MB of weights, and every evaluation reads rows
@@ -392,6 +404,17 @@ results: [CONTRIBUTING.md](docs/project/CONTRIBUTING.md).
 > Pawnocchio; the implementation and the weights are ours.
 
 </details>
+
+---
+
+<div align="center">
+
+**Enjoyed a game with Triumviratus?** Buy its next network a coffee ☕ Every contribution, even 1 €, becomes
+training time.
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/triumviratus)
+
+</div>
 
 ---
 
