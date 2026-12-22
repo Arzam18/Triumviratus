@@ -10,13 +10,13 @@
 [![C++](https://img.shields.io/badge/language-C%2B%2B-00599C.svg)](source/)
 ![UCI](https://img.shields.io/badge/protocol-UCI-brightgreen.svg)
 ![NNUE](https://img.shields.io/badge/evaluation-NNUE-orange.svg)
-[![Downloads](https://img.shields.io/github/downloads/Tors3/Triumviratus/total?label=downloads)](https://github.com/Tors3/Triumviratus/releases)
+[![Downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Tors3/Triumviratus/badges/total.json)](https://github.com/Tors3/Triumviratus/releases)
 
 **by Francesco Torsello**
 
 <sub>in collaboration with Maurizio Platino</sub>
 
-**Current release: [Triumviratus 8.1](https://github.com/Tors3/Triumviratus/releases/tag/v8.1)** (November 2026) · `main`: development after 8.1
+**Current release: [Triumviratus 9.0](https://github.com/Tors3/Triumviratus/releases/tag/v9.0)** (December 2026) · `dev`: development of 9.1
 
 **Triumviratus is becoming a community project.** The project has a Discord server where the development is followed,
 ideas are shared and contributions are discussed: to join, just contact me ([@Tors3](https://github.com/Tors3) on
@@ -29,7 +29,7 @@ has given you a good game, you can help it learn the next one. Every contributio
 
 **Downloads of each release**
 
-[![9.0 pre](https://img.shields.io/github/downloads/Tors3/Triumviratus/v9.0-prerelease-20261124/total?label=v9.0%20pre)](https://github.com/Tors3/Triumviratus/releases/tag/v9.0-prerelease-20261124)
+[![9.0](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Tors3/Triumviratus/badges/v9.0.json)](https://github.com/Tors3/Triumviratus/releases/tag/v9.0)
 [![8.1](https://img.shields.io/github/downloads/Tors3/Triumviratus/v8.1/total?label=v8.1)](https://github.com/Tors3/Triumviratus/releases/tag/v8.1)
 [![8.0](https://img.shields.io/github/downloads/Tors3/Triumviratus/v8.0/total?label=v8.0)](https://github.com/Tors3/Triumviratus/releases/tag/v8.0)
 [![7.0](https://img.shields.io/github/downloads/Tors3/Triumviratus/v7.0/total?label=v7.0)](https://github.com/Tors3/Triumviratus/releases/tag/v7.0)
@@ -54,9 +54,9 @@ has given you a good game, you can help it learn the next one. Every contributio
 
 ## Lex Hortensia, the network of 9.0
 
-The next network, **Lex Hortensia** (architecture `TRANN5`), is **trained and published**
-([network file](https://github.com/Tors3/Triumviratus-Networks/releases/tag/lex-hortensia), 24 November 2026). It is the
-default network of the `dev` branch, which will become Triumviratus 9.0. Its design comes from the lessons of
+**Lex Hortensia** (architecture `TRANN5`) is the network of Triumviratus 9.0
+([network file](https://github.com/Tors3/Triumviratus-Networks/releases/tag/lex-hortensia), 24 November 2026). Its
+design comes from the lessons of
 Consilium Plebis: offline studies of what its experts, PSQT and pawn blocks contribute, judged on game results, and
 speed measurements of the engine. It has **six experts per side with the queen as a boundary**, feature rows of
 exactly 1024 bytes with the PSQT in a 24 KB piece-square table, a pawn-king block active only in the pawn endgames,
@@ -230,7 +230,7 @@ downloads [`build/setup_toolchain.ps1`](build/setup_toolchain.ps1) and says how 
 the network (checked by SHA-256 and MD5), and builds with PGO every variant your CPU can run, each one verified by
 `bench`. The executables are in `%USERPROFILE%\Triumviratus_release\variants\`, and a zip of the same folder is left on
 the Desktop. `-Variants` with one or more names builds only those, and `-Ref <branch, tag or commit>` builds another
-version: `-Ref dev` builds the 9.0 development engine with Lex Hortensia. The seven variants:
+version: `-Ref dev` builds the development engine of 9.1. The seven variants:
 
 - `sse41`: x86-64 CPUs without AVX2;
 - `avx2-nopext`: AVX2 where PEXT is slow (AMD Zen 1 and Zen 2);
@@ -249,7 +249,7 @@ of the branch with its network (Consilium Plebis on `main`, Lex Hortensia on `de
 the `.nnue` file is in `source/`, otherwise read from beside the binary. macOS and Linux builds come from the GitHub Actions
 workflows [`macos.yml`](.github/workflows/macos.yml) and [`linux.yml`](.github/workflows/linux.yml).
 
-**Large pages (recommended).** The 8.1 network is large: about 250 MB of weights, and every evaluation reads rows
+**Large pages (recommended).** The network is large (about 250 MB of weights in 8.1, 205 MB in 9.0), and every evaluation reads rows
 scattered over the whole block, so on the normal 4 KB pages the processor loses time translating addresses. On 2 MB
 pages Triumviratus is about 7% faster at the same search tree (Xeon, 8.1 development build, 29 October 2026). On
 Windows they need the "Lock pages in memory" right: run `secpol.msc`, open *Local Policies > User Rights Assignment >
@@ -343,6 +343,14 @@ where adopted, implemented in our own way and re-tuned on the project's own netw
 - **[Berserk](https://github.com/jhonnold/berserk)**, **[Obsidian](https://github.com/gab8192/Obsidian)**,
   **[Ethereal](https://github.com/AndyGrant/Ethereal)**, **[Stormphrax](https://github.com/Ciekce/Stormphrax)**,
   **[Viridithas](https://github.com/cosmobobak/viridithas)**: search, pruning and ordering refinements.
+- **[PlentyChess](https://github.com/Yoshie2000/PlentyChess)**: internal iterative reduction with a shallow hash
+  entry, the aspiration fail-high rule, and the handling of captures the ProbCut has refuted.
+- **[Integral](https://github.com/aronpetko/integral)**: corrections that learn toward the draw near a repetition.
+- **Coda**: the draw by insufficient material after a capture, and the hash-cut refinements.
+- **[ShashChess](https://github.com/amchess/ShashChess)** by Andrea Manzo: the root classification by style behind
+  the `AnGold` analysis mode of the Pos Solver.
+- **Crystal** by Joseph Ellis: the analysis ideas behind `AnCrystal`, `AnKingDanger` and the other Pos Solver components
+  that remove the blind spots of aggressive pruning.
 
 The **`PassedPawns`** input block (one input per passed pawn) is an original feature of this project.
 
